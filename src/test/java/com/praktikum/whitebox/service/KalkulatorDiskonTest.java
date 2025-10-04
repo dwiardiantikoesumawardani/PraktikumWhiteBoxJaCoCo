@@ -114,4 +114,33 @@ public class KalkulatorDiskonTest {
                 "BARU");
         assertTrue(diskon100 > diskon99);
     }
+    //=========================== Tambahan Test Cases ===============================
+    @Test
+    @DisplayName("Test hitung diskon - tipe pelanggan tidak dikenal")
+    void testHitungDiskonTipePelangganTidakDikenal() {
+        double hasil = kalkulatorDiskon.hitungDiskon(1000, 10, "FIKTIF");
+        assertEquals(1000.0, hasil); // diasumsikan tidak dapat diskon
+    }
+
+    @Test
+    @DisplayName("Test hitung diskon - tipe pelanggan null")
+    void testHitungDiskonTipePelangganNull() {
+        double hasil = kalkulatorDiskon.hitungDiskon(1000, 10, null);
+        assertEquals(1000.0, hasil); // diasumsikan tidak dapat diskon
+    }
+
+    @Test
+    @DisplayName("Test hitung diskon - cap maksimal 30%")
+    void testHitungDiskonMaksimalCap() {
+        double harga = 1000;
+        int kuantitas = 500; // besar sekali supaya kena cap
+        String tipePelanggan = "PREMIUM";
+
+        double diskon = kalkulatorDiskon.hitungDiskon(harga, kuantitas, tipePelanggan);
+        double totalHarga = harga * kuantitas;
+        double expectedDiskon = totalHarga * 0.30; // maksimal 30%
+
+        assertEquals(expectedDiskon, diskon, 0.001);
+    }
+
 }

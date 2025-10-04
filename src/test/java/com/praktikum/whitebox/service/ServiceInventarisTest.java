@@ -323,5 +323,35 @@ public class ServiceInventarisTest {
         boolean result = serviceInventaris.updateStok("PROD001", 20);
         assertFalse(result);
     }
+    @Test
+    @DisplayName("Keluar stok gagal - jumlah <= 0")
+    void testKeluarStokJumlahInvalid() {
+        boolean result = serviceInventaris.keluarStok("PROD001", 0);
+        assertFalse(result);
+    }
+
+    @Test
+    @DisplayName("Masuk stok gagal - produk tidak aktif")
+    void testMasukStokProdukTidakAktif() {
+        produkTest.setAktif(false);
+        when(mockRepositoryProduk.cariByKode("PROD001")).thenReturn(Optional.of(produkTest));
+        boolean result = serviceInventaris.masukStok("PROD001", 5);
+        assertFalse(result);
+    }
+
+    @Test
+    @DisplayName("Update stok gagal - kode invalid")
+    void testUpdateStokKodeInvalid() {
+        boolean result = serviceInventaris.updateStok("", 10);
+        assertFalse(result);
+    }
+
+    @Test
+    @DisplayName("Update stok gagal - produk null dari repository")
+    void testUpdateStokProdukNull() {
+        when(mockRepositoryProduk.cariByKode("PROD001")).thenReturn(Optional.ofNullable(null));
+        boolean result = serviceInventaris.updateStok("PROD001", 5);
+        assertFalse(result);
+    }
 
 }

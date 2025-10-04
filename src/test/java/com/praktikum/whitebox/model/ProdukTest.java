@@ -127,6 +127,7 @@ public class ProdukTest {
         assertNotEquals(produk1, produk3); // kode berbeda
         assertEquals(produk1.hashCode(), produk2.hashCode());
     }
+    //=================== Tambahan Test Cases ======================
     @Test
     @DisplayName("Test toString menampilkan data produk")
     void testToString() {
@@ -171,6 +172,11 @@ public class ProdukTest {
         Produk p2 = new Produk("P002", "Laptop", "Elektronik", 5000, 10, 2);
 
         assertNotEquals(p1, p2); // kode berbeda
+    }
+    @Test
+    @DisplayName("Test equals - objek sama")
+    void testEqualsSameObject() {
+        assertEquals(produk, produk); // referensi sama
     }
 
 }

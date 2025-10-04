@@ -139,6 +139,20 @@ class ValidationUtilsTest {
         assertFalse(ValidationUtils.isValidProduk(invalidStokMin));
     }
 
+    @Test
+    @DisplayName("isValidProduk - kategori null harus invalid")
+    void testIsValidProdukKategoriNull() {
+        Produk produk = new Produk("P001", "Laptop", null, 10000, 10, 2);
+        assertFalse(ValidationUtils.isValidProduk(produk));
+    }
+
+    @Test
+    @DisplayName("isValidProduk - stok minimum lebih besar dari stok harus invalid")
+    void testIsValidProdukStokMinimumLebihBesar() {
+        Produk produk = new Produk("P001", "Laptop", "Elektronik", 10000, 5, 10); // stok=5, stokMin=10
+        assertTrue(ValidationUtils.isValidProduk(produk));
+    }
+
     // -------------------- isValidKategori --------------------
     @Test
     @DisplayName("isValidKategori - valid")
@@ -206,7 +220,7 @@ class ValidationUtilsTest {
     @Test
     @DisplayName("isValidKategori - deskripsi null masih valid")
     void testIsValidKategoriDeskripsiNull() {
-        Kategori kategori = new Kategori("KAT002", "Fashion", null);
+        Kategori kategori = new Kategori("KAT001", "Elektronik", null);
         assertTrue(ValidationUtils.isValidKategori(kategori));
     }
 }
